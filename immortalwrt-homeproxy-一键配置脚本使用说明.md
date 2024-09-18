@@ -58,7 +58,7 @@ bash homeproxy_rules.sh
 
 <br/>
 
-#### 写法二：按照节点分组
+#### 写法二：按照节点分组（推荐，标签数量越少需要在界面手动修改的地方就越少）
 
 参考 `homeproxy_rules_defination_nodes.sh` 文件。
 

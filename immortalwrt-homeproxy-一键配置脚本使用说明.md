@@ -133,15 +133,19 @@ RULESET_URLS=(
 在这里配置你想要使用的 ***DNS服务商***。
 
 * 命名规则为：***"标签名|urls"***；
-* ***第一条配置里的第一个url*** 会被作为默认DNS服务器在其它自动生成的 `DNS 规则` 中选中；
+* ***第一条配置里的第一个url*** 会被作为默认DNS服务器选中；
 * 格式与上方自定义规则集列表中的格式相同；
+* url 可以是 DoH/DoT 域名，也可以是 IPv4/6 地址
 * DNS 服务器可随意增删修改；
 
 ```shell
 # 可以在下方添加更多
 DNS_SERVERS=(
+  # 会生成一条名称为 dns_server_google 的 DNS服务商
   "google|url"
 
+  # 会生成3条名称分别为 dns_server_cloudflare_1、dns_server_cloudflare_2、dns_server_cloudflare_3 的 DNS服务商
+  # 且 url 会按照顺序分配给上述3个服务商
   "cloudflare|
   url
   url2
@@ -153,4 +157,5 @@ DNS_SERVERS=(
   "opendns|url"
 )
 ```
+
 

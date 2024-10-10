@@ -1,6 +1,6 @@
 一种更简单的生成 ImmortalWRT(OpenWRT) homeproxy 配置的方法(aka 懒人脚本)。
 
-请从 [下载链接](https://fantastic-packages.github.io/packages/releases/) 下载适用于你机器架构的 homeproxy 安装包安装，其余来源的安装包不保证可用性！
+请从 [下载链接](https://fantastic-packages.github.io/packages/releases/23.05/packages/) 下载适用于你机器架构的 homeproxy 安装包安装，其余来源的安装包不保证可用性！
 
 如需更新, 请先彻底卸载本地 homeproxy, 然后到上述链接中重新下载最新的安装包重新安装(请自行解决安装中出现的问题)！
 
@@ -22,7 +22,7 @@
 
 1. 点击仓库右侧绿色 `<> Code` 按钮并下载zip包到你的设备上并自定义 `homeproxy_rules_definations_*.sh` 文件中的配置(下方提供详细说明);
    1. 已提供3种不同的示例配置，可酌情参考并使用
-2. 把2个脚本上传到安装了 [luci-app-homeproxy](https://fantastic-packages.github.io/packages/releases/) 的设备上，目录随意，并赋予其执行权限，最后执行指定脚本;
+2. 把2个脚本上传到安装了 [luci-app-homeproxy](https://fantastic-packages.github.io/packages/releases/23.05/packages/) 的设备上，目录随意，并赋予其执行权限，最后执行指定脚本;
 
 ```shell
 # 首先需要确保当前账户为 root，类似于：(请自行搜索解决)

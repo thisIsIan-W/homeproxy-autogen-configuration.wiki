@@ -15,6 +15,9 @@
 2. 把2个脚本上传到安装了 [luci-app-homeproxy](https://fantastic-packages.github.io/packages/releases/) 的设备上，目录随意，并赋予其执行权限，最后执行指定脚本;
 
 ```shell
+# 首先需要确保当前账户为 root(请自行搜索解决)
+
+
 # 安装 bash(已安装则跳过此步)
 opkg update
 opkg install bash

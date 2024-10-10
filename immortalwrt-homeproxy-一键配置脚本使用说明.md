@@ -2,6 +2,8 @@
 
 请从 [下载链接](https://fantastic-packages.github.io/packages/releases/) 下载适用于你机器架构的 homeproxy 安装包安装，其余来源的安装包不保证可用性！
 
+如需更新, 请先彻底卸载本地 homeproxy, 然后到上述链接中重新下载最新的安装包重新安装(请自行解决安装中出现的问题)！
+
 <br/>
 
 <br/>

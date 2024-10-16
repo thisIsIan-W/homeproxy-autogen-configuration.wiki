@@ -20,7 +20,7 @@
 
 推荐使用 VSCode 等编辑器更改配置内容。
 
-1. 点击仓库右侧绿色 `<> Code` 按钮并下载zip包到你的设备上并自定义 `homeproxy_rules_definations_*.sh` 文件中的配置(下方提供详细说明);
+1. 点击仓库右侧绿色 `<> Code` 按钮并下载zip包到你的设备上并自定义 `rules_*.sh` 文件中的配置(下方提供详细说明);
    1. 已提供3种不同的示例配置，可酌情参考并使用
 2. 把2个脚本上传到安装了 [luci-app-homeproxy](https://fantastic-packages.github.io/packages/releases/23.05/packages/) 的设备上，目录随意，并赋予其执行权限，最后执行指定脚本;
 

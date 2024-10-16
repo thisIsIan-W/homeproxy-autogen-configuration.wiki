@@ -18,7 +18,7 @@ If you encounter execution errors or results that do not meet expectations, plea
 
 It is recommended to use editors like VSCode to modify the configuration.
 
-1. Click the green `<> Code` button on the right side of the repository and download the zip package to your device, then customize the configuration in the `homeproxy_rules_definations_*.sh` file (detailed instructions below);
+1. Click the green `<> Code` button on the right side of the repository and download the zip package to your device, then customize the configuration in the `rules_*.sh` file (detailed instructions below);
    1. Three different sample configurations are provided for reference.
 2. Upload the two scripts to a device with [luci-app-homeproxy](https://fantastic-packages.github.io/packages/releases/23.05/packages/) installed. The directory can be arbitrary, but make sure they have execution permissions, and run the specified script.
 

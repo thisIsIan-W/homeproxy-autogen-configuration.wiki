@@ -35,11 +35,11 @@ opkg install bash
 cd /tmp
 
 # Change the permissions of both scripts
-chmod +x homeproxy_rules.sh
-chmod +x homeproxy_rules_defination.sh
+chmod +x generate_homeproxy_rules.sh
+chmod +x rules.sh
 
 # Run the script to generate the configuration
-bash homeproxy_rules.sh
+bash generate_homeproxy_rules.sh
 ```
 
 3. Refresh the homeproxy interface in your browser, then:
@@ -63,15 +63,15 @@ You can use one of the following three formats. ***The order of all rule sets ca
 
 ### Format 1: Group by rule set (clearer rule hit display, but more tags and more manual changes required in the UI)
 
-Refer to the `homeproxy_rules_defination_rulesets.sh` file.
+Refer to the `rules_based_on_rulesets.sh` file.
 
 ### Format 2: Group by node (recommended; fewer tags mean fewer manual changes in the UI)
 
-Refer to the `homeproxy_rules_defination_nodes.sh` file.
+Refer to the `rules_based_on_nodes.sh` file.
 
 ### Format 3: Group by airport
 
-Refer to the `homeproxy_rules_defination_airports.sh` file.
+Refer to the `rules_based_on_proxy_servers.sh` file.
 
 ---
 

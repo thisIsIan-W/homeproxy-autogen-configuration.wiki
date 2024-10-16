@@ -37,11 +37,11 @@ opkg install bash
 cd /tmp
 
 # 修改2个脚本的权限
-chmod +x homeproxy_rules.sh
-chmod +x homeproxy_rules_defination.sh
+chmod +x generate_homeproxy_rules.sh
+chmod +x rules.sh
 
 # 执行脚本一键生成配置
-bash homeproxy_rules.sh
+bash generate_homeproxy_rules.sh
 ```
 
 3. 浏览器刷新 homeproxy 界面，之后：
@@ -71,19 +71,19 @@ bash homeproxy_rules.sh
 
 #### 写法一：按照规则集合分组（规则命中展示更清晰，但标签数量较多，需要在界面上修改的配置较多）
 
-参考 `homeproxy_rules_defination_rulesets.sh` 文件。
+参考 `rules_based_on_rulesets.sh` 文件。
 
 <br/>
 
 #### 写法二：按照节点分组（推荐，标签数量越少需要在界面手动修改的地方就越少）
 
-参考 `homeproxy_rules_defination_nodes.sh` 文件。
+参考 `rules_based_on_nodes.sh` 文件。
 
 <br/>
 
 #### 写法三：按照机场分组
 
-参考 `homeproxy_rules_defination_airports.sh` 文件。
+参考 `rules_based_on_proxy_servers.sh` 文件。
 
 <br/>
 
@@ -148,7 +148,7 @@ RULESET_URLS=(
 * 命名规则为：***"标签名|urls"***；
 * ***第一条配置里的第一个url*** 会被作为默认DNS服务器选中；
 * 格式与上方自定义规则集列表中的格式相同；
-* url 可以是 DoH/DoT 域名，也可以是 IPv4/6 地址
+* url 内容可以是 UDP, TCP, DoT, DoH, RCode 种的任意一种；
 * DNS 服务器可随意增删修改；
 
 ```shell

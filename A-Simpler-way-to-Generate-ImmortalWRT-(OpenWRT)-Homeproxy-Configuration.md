@@ -132,7 +132,6 @@ RULESET_URLS=(
 Configure the ***DNS providers*** you want to use here.
 
 * The naming convention is ***"label|urls"***;
-* ***The first URL in the first configuration*** will be selected as the default DNS server;
 * The format is the same as the custom rule set list above;
 * DNS servers can be freely added, deleted, or modified.
 

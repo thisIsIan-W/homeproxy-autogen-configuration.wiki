@@ -1,6 +1,6 @@
 一种更简单的生成 ImmortalWRT(OpenWRT) homeproxy 配置的方法(aka 懒人脚本)。
 
-请从 [下载链接](https://fantastic-packages.github.io/packages/releases/23.05/packages/) 下载适用于你机器架构的 homeproxy 安装包安装，其余来源的安装包不保证可用性！
+请从 [下载链接](https://fantastic-packages.github.io/packages/releases/23.05/packages/) 下载适用于你机器架构的 homeproxy 安装包安装，其余来源的安装包不保证可用性！该安装包已经过作者长期测试，稳定性很高。
 
 如需更新, 请先彻底卸载本地 homeproxy, 然后到上述链接中重新下载最新的安装包重新安装(请自行解决安装中出现的问题)！
 
@@ -8,17 +8,17 @@
 <br/>
 
 另：
-
-本脚本只负责生成界面配置，不负责检测配置是否可用！
-
-如遇到执行错误、执行结果与预期不符等问题，请提 issue！
+* 请确保你对 Homeproxy 有基本使用经验 ---> 重要！！！
+* 只要你的设备支持安装上述安装包，则都可以使用脚本进行一键配置生成
+* 如遇到执行错误、执行结果与预期不符等问题，请提 issue！
 
 <br/>
 <br/>
 
 ## 脚本功能
 * 一键生成 出站规则、出站规则列表、DNS服务器、DNS规则列表、默认出站配置、自定义节点、克拉斯 API配置 以及 规则详情 等，最大程度解放双手；
-* 支持 `3种` 方式定制配置，
+* 支持 `3种` 方式定制配置
+* 支持定时从其它 Github 仓库下载广告/隐私规则集到本地并自动合并它们到一个 `.srs` 文件中，可在你的规则集中引入本地绝对路径以使用它们。详见 [auto_configure_adblock_rules.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/auto_configure_adblock_rules.sh)
 <br/>
 <br/>
 
@@ -53,11 +53,11 @@ bash generate_homeproxy_rules.sh
 
 3. 浏览器刷新 homeproxy 界面，之后：
 
-   1. 手动添加机场订阅，并在`节点设置 - 节点` 为每个自定义节点配置相应的出站节点；
-   2. 回到客户端设置
-      1. 修改默认出站；
-      2. 修改DNS服务器出站；
-      3. 修改DNS规则出站；
+   1. 到 `节点设置` 功能中手动添加你的服务链接或机场，并为每个自定义节点配置相应的出站节点；
+   2. 到 `客户端设置`
+      1. 选择 `默认出站`；
+      2. 修改 `DNS服务器出站`；
+      3. 修改 `DNS规则出站`；
       4. 调整规则集顺序(可选)
 
 4. 保存并应用
@@ -73,11 +73,13 @@ bash generate_homeproxy_rules.sh
 <br/>
 
 
-### UNIFIED_OUTBOUND_NODES - 统一出站节点列表(可选)
+### UNIFIED_OUTBOUND_NODES
+统一出站节点列表(可选)
 
-* 如果你有多个机场、多个节点，并且希望同时给这些机场相同地区或国家配置统一出站(Node Settings)，可通过此数组来定义
-* 脚本会在执行期间自动生成类型为 `selector` 的自定义节点
+* 如果你有多个机场、多个节点，并且希望同时给这些机场下相同地区或国家配置统一出站(Node Settings)，则可通过此数组来定义
+* 脚本会自动为你定义的 `所有标签名` 生成类型为 `selector` 的自定义节点至 `节点设置(Node Settings)` 功能中，且它们的优先级高于 `RULESET_URLS` 中的所有标签
 * 如果不想使用此功能，可直接删除整个 `UNIFIED_OUTBOUND_NODES(xxx)` 定义
+* 每个自定义节点中已帮你选中 `Interrupt existing connections`
 
 ```shell
 UNIFIED_OUTBOUND_NODES=(
@@ -90,43 +92,44 @@ UNIFIED_OUTBOUND_NODES=(
 
 )
 ```
+<br/>
+<br/>
 
 
-### RULESET_URLS - 规则集列表
+### RULESET_URLS
+规则集列表。
+<br/>
 <br/>
 
 以下三种写法任选其一即可。***所有规则集的顺序都可以随意调整***！
-* `direct_out(直连)` 和 `reject_out(广告&隐私)` 为保留标签名称不可更改，但如果不想使用它们，可直接删除它们；
+* `direct_out(直连)` 和 `reject_out(广告&隐私)` 为保留标签名称不可更改，但如果不想使用它们，可直接删除 `direct_out` 或 `reject_out` 行所有内容；
 * 希望在 Clash UI 界面展示更详细的`规则命中`，可参考 [rules_based_on_rulesets.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/rules_based_on_rulesets.sh) 文件，此时可配合 `UNIFIED_OUTBOUND_NODES` 参数整合出站节点以减少勾选多个节点的重复工作量
 * 希望更少地修改 `Homeproxy 出站节点配置`，可参考 [rules_based_on_nodes.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/rules_based_on_nodes.sh) 或 [rules_based_on_proxy_servers.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/rules_based_on_proxy_servers.sh) 文件
+* 规则集列表的顺序可以随意调整，可以随意添加、修改其内容，`但同一条规则集url只允许出现一次`！
+* 脚本会自动根据你提供的 url 内容是否包含 `geosite`/`geoip`/`ip` 字符来判断它们是域名规则还是IP规则，以决定它们是否在 `路由规则` 和 `DNS规则` 中被选中
+<br/>
 
 #### 写法一：按照节点分组（推荐，标签数量越少需要在界面手动修改的地方就越少）
 
 参考 [rules_based_on_nodes.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/rules_based_on_nodes.sh) 文件。
 ```shell
+# 如以下配置，脚本会在 节点设置(Node Settings) 功能中帮你生成 6条 自定义出站节点(不包含 reject_out). 后面不再赘述。
 RULESET_URLS(
-
   "reject_out|/etc/homeproxy/ruleset/adblockdns.srs"
-
   "direct_out|
   https://github.com/MetaCubeX/meta-rules-dat/raw/sing/geo/geoip/cn.srs
   https://github.com/MetaCubeX/meta-rules-dat/raw/sing/geo/geosite/cn.srs"
-
   "google_ruleset01|
   https://github.com/MetaCubeX/meta-rules-dat/raw/sing/geo/geosite/google.srs
   https://github.com/MetaCubeX/meta-rules-dat/raw/sing/geo/geosite/google-cn.srs"
-  
   "google_ruleset02|
   https://github.com/KaringX/karing-ruleset/raw/sing/geo/geosite/google-trust-services@cn.srs"
-
   "AI|
   https://github.com/SagerNet/sing-geosite/raw/rule-set/geosite-openai.srs
   https://github.com/SagerNet/sing-geosite/raw/rule-set/geosite-bing.srs
   https://github.com/KaringX/karing-ruleset/raw/sing/geo/geoip/ai.srs"
-  
   "telegram|
   https://github.com/MetaCubeX/meta-rules-dat/raw/sing/geo/geosite/telegram.srs"
-  
   "my_cn_direct|
   /etc/homeproxy/ruleset/MyDirect.json"
 )
@@ -193,19 +196,26 @@ RULESET_URLS=(
   #url2
   url3"
 )
+# 错误写法三(不允许在url列表中出现多余换行)：
+RULESET_URLS=(
+  "google|url1
+
+  url2"
+)
 ```
 
 
 <br/>
 <br/>
 
-### DNS_SERVERS - DNS服务器列表
+### DNS_SERVERS
+DNS服务器列表，在这里配置你想要使用的 ***DNS服务商***。
+<br/>
 
-在这里配置你想要使用的 ***DNS服务商***。
 
 * 命名规则为：***"标签名|urls"***；
 * 格式与上方自定义规则集列表中的格式相同；
-* DNS 服务器可随意增删修改；
+* DNS 服务器可随意增删修改、调整顺序；
 
 ```shell
 # 可以在下方添加更多

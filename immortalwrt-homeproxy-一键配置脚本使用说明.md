@@ -17,8 +17,8 @@
 <br/>
 
 ## 脚本功能
-* 一键生成 出站规则、出站规则列表、DNS服务器、DNS规则列表、默认出站配置、自定义节点、克拉斯 API配置 以及 规则详情 等；
-* 支持 `3种` 方式定制配置
+* 一键生成 出站规则、出站规则列表、DNS服务器、DNS规则列表、默认出站配置、自定义节点、克拉斯 API配置 以及 规则详情 等，最大程度解放双手；
+* 支持 `3种` 方式定制配置，
 <br/>
 <br/>
 
@@ -54,43 +54,95 @@ bash generate_homeproxy_rules.sh
 3. 浏览器刷新 homeproxy 界面，之后：
 
    1. 手动添加机场订阅，并在`节点设置 - 节点` 为每个自定义节点配置相应的出站节点；
-
-   1. 回到客户端设置
+   2. 回到客户端设置
       1. 修改默认出站；
       2. 修改DNS服务器出站；
       3. 修改DNS规则出站；
       4. 调整规则集顺序(可选)
 
 4. 保存并应用
-
    1. 需要注意在 `服务状态` 功能中检查 **Clash dashboard version** 是否已更新
 
 <br/>
-
 <br/>
 
-### RULESET_URLS
+## 参数说明
+`注意：除经过特殊说明的情况外，以下3个列表的内部标签名部分 **不可重复**，仅支持英文大小写、下划线_、数字。`
+<br>
+<br/>
+<br/>
 
+
+### UNIFIED_OUTBOUND_NODES - 统一出站节点列表(可选)
+
+* 如果你有多个机场、多个节点，并且希望同时给这些机场相同地区或国家配置统一出站(Node Settings)，可通过此数组来定义
+* 脚本会在执行期间自动生成类型为 `selector` 的自定义节点
+* 如果不想使用此功能，可直接删除整个 `UNIFIED_OUTBOUND_NODES(xxx)` 定义
+
+```shell
+UNIFIED_OUTBOUND_NODES=(
+
+  "SG"
+  "US_01"
+  "US_02"
+  "JP_01"
+  "CA"
+
+)
+```
+
+
+### RULESET_URLS - 规则集列表
 <br/>
 
 以下三种写法任选其一即可。***所有规则集的顺序都可以随意调整***！
+* `direct_out(直连)` 和 `reject_out(广告&隐私)` 为保留标签名称不可更改，但如果不想使用它们，可直接删除它们；
+* 希望在 Clash UI 界面展示更详细的`规则命中`，可参考 [rules_based_on_rulesets.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/rules_based_on_rulesets.sh) 文件，此时可配合 `UNIFIED_OUTBOUND_NODES` 参数整合出站节点以减少勾选多个节点的重复工作量
+* 希望更少地修改 `Homeproxy 出站节点配置`，可参考 [rules_based_on_nodes.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/rules_based_on_nodes.sh) 或 [rules_based_on_proxy_servers.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/rules_based_on_proxy_servers.sh) 文件
 
+#### 写法一：按照节点分组（推荐，标签数量越少需要在界面手动修改的地方就越少）
 
-#### 写法一：按照规则集合分组（规则命中展示更清晰，但标签数量较多，需要在界面上修改的配置较多）
+参考 [rules_based_on_nodes.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/rules_based_on_nodes.sh) 文件。
+```shell
+RULESET_URLS(
 
-参考 `rules_based_on_rulesets.sh` 文件。
+  "reject_out|/etc/homeproxy/ruleset/adblockdns.srs"
+
+  "direct_out|
+  https://github.com/MetaCubeX/meta-rules-dat/raw/sing/geo/geoip/cn.srs
+  https://github.com/MetaCubeX/meta-rules-dat/raw/sing/geo/geosite/cn.srs"
+
+  "google_ruleset01|
+  https://github.com/MetaCubeX/meta-rules-dat/raw/sing/geo/geosite/google.srs
+  https://github.com/MetaCubeX/meta-rules-dat/raw/sing/geo/geosite/google-cn.srs"
+  
+  "google_ruleset02|
+  https://github.com/KaringX/karing-ruleset/raw/sing/geo/geosite/google-trust-services@cn.srs"
+
+  "AI|
+  https://github.com/SagerNet/sing-geosite/raw/rule-set/geosite-openai.srs
+  https://github.com/SagerNet/sing-geosite/raw/rule-set/geosite-bing.srs
+  https://github.com/KaringX/karing-ruleset/raw/sing/geo/geoip/ai.srs"
+  
+  "telegram|
+  https://github.com/MetaCubeX/meta-rules-dat/raw/sing/geo/geosite/telegram.srs"
+  
+  "my_cn_direct|
+  /etc/homeproxy/ruleset/MyDirect.json"
+)
+```
 
 <br/>
 
-#### 写法二：按照节点分组（推荐，标签数量越少需要在界面手动修改的地方就越少）
+#### 写法二：按照规则集合分组（规则命中展示更清晰，但标签数量较多，需要在界面上修改的配置较多）
 
-参考 `rules_based_on_nodes.sh` 文件。
+参考 [rules_based_on_rulesets.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/rules_based_on_rulesets.sh) 文件。
 
 <br/>
 
 #### 写法三：按照机场分组
 
-参考 `rules_based_on_proxy_servers.sh` 文件。
+参考 [rules_based_on_proxy_servers.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/rules_based_on_proxy_servers.sh) 文件。
 
 <br/>
 
@@ -145,10 +197,9 @@ RULESET_URLS=(
 
 
 <br/>
-
 <br/>
 
-### DNS_SERVERS
+### DNS_SERVERS - DNS服务器列表
 
 在这里配置你想要使用的 ***DNS服务商***。
 

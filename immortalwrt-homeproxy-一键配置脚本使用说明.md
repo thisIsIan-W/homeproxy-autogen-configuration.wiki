@@ -29,6 +29,7 @@
 
 1. 点击仓库右侧绿色 `<> Code` 按钮并下载zip包到你的设备上并自定义 `rules_*.sh` 文件中的配置(下方提供详细说明);
    1. 已提供3种不同的示例配置，可酌情参考并使用
+   2. `rules_*.sh` 文件需要被重命名为 `rules.sh` 后再执行
 2. 把2个脚本上传到安装了 [luci-app-homeproxy](https://fantastic-packages.github.io/packages/releases/23.05/packages/) 的设备上，目录随意，并赋予其执行权限，最后执行指定脚本;
 
 ```shell
@@ -101,13 +102,14 @@ UNIFIED_OUTBOUND_NODES=(
 <br/>
 <br/>
 
-以下三种写法任选其一即可。***所有规则集的顺序都可以随意调整***！
 * `direct_out(直连)` 和 `reject_out(广告&隐私)` 为保留标签名称不可更改，但如果不想使用它们，可直接删除 `direct_out` 或 `reject_out` 行所有内容；
 * 希望在 Clash UI 界面展示更详细的`规则命中`，可参考 [rules_based_on_rulesets.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/rules_based_on_rulesets.sh) 文件，此时可配合 `UNIFIED_OUTBOUND_NODES` 参数整合出站节点以减少勾选多个节点的重复工作量
 * 希望更少地修改 `Homeproxy 出站节点配置`，可参考 [rules_based_on_nodes.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/rules_based_on_nodes.sh) 或 [rules_based_on_proxy_servers.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/rules_based_on_proxy_servers.sh) 文件
 * 规则集列表的顺序可以随意调整，可以随意添加、修改其内容，`但同一条规则集url只允许出现一次`！
-* 脚本会自动根据你提供的 url 内容是否包含 `geosite`/`geoip`/`ip` 字符来判断它们是域名规则还是IP规则，以决定它们是否在 `路由规则` 和 `DNS规则` 中被选中
+* 脚本会自动根据你提供的 url 是否包含 `geosite`/`geoip`/`ip` 字符来判断它们是域名规则还是IP规则
 <br/>
+
+以下三种写法任选其一即可。
 
 #### 写法一：按照节点分组（推荐，标签数量越少需要在界面手动修改的地方就越少）
 
@@ -170,7 +172,7 @@ RULESET_URLS=(
   "google|https://github.com/MetaCubeX/meta-rules-dat/raw/sing/geo/geosite/google-cn.json
   /etc/homeproxy/ruleset/googlefcm.srs
   /etc/homeproxy/ruleset/google.json"
-  
+  # 或
   "google|
   https://github.com/MetaCubeX/meta-rules-dat/raw/sing/geo/geosite/google-cn.json
   /etc/homeproxy/ruleset/googlefcm.srs
@@ -185,7 +187,7 @@ RULESET_URLS=(
 * DNS_SERVERS 错误写法同理
 
 ```shell
-# 错误写法一：
+# 错误写法一(双引号不允许另起一行书写)：
 RULESET_URLS=(
   "google|url
   "
@@ -213,9 +215,9 @@ DNS服务器列表，在这里配置你想要使用的 ***DNS服务商***。
 <br/>
 
 
-* 命名规则为：***"标签名|urls"***；
-* 格式与上方自定义规则集列表中的格式相同；
-* DNS 服务器可随意增删修改、调整顺序；
+* 命名规则为：***"标签名|URL(s)"***
+* DNS 服务器可随意增删修改、调整顺序
+* 同一条 URL 可以在同一个标签内 或 多个标签内多次出现
 
 ```shell
 # 可以在下方添加更多
@@ -236,5 +238,8 @@ DNS_SERVERS=(
   "opendns|url"
 )
 ```
+
+<br/>
+<br/>
 
 

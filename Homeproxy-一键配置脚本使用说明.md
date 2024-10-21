@@ -115,7 +115,7 @@ UNIFIED_OUTBOUND_NODES=(
 
 参考 [rules_based_on_nodes.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/rules_based_on_nodes.sh) 文件。
 ```shell
-# 如以下配置，脚本会在 节点设置(Node Settings) 功能中帮你生成 6条 自定义出站节点(不包含 reject_out). 后面不再赘述。
+# 如以下配置，脚本会在 节点设置(Node Settings) 功能中帮你生成 5条 自定义出站节点(不包含 direct_out 和 reject_out). 后面不再赘述。
 RULESET_URLS(
   "reject_out|/etc/homeproxy/ruleset/adblockdns.srs"
   "direct_out|

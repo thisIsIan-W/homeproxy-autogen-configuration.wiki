@@ -121,16 +121,16 @@ RULESET_URLS(
   "direct_out|
   https://github.com/MetaCubeX/meta-rules-dat/raw/sing/geo/geoip/cn.srs
   https://github.com/MetaCubeX/meta-rules-dat/raw/sing/geo/geosite/cn.srs"
-  "google_ruleset01|
+  "HK_IPv4_ruleset01|
   https://github.com/MetaCubeX/meta-rules-dat/raw/sing/geo/geosite/google.srs
   https://github.com/MetaCubeX/meta-rules-dat/raw/sing/geo/geosite/google-cn.srs"
-  "google_ruleset02|
+  "HK_IPv6_ruleset02|
   https://github.com/KaringX/karing-ruleset/raw/sing/geo/geosite/google-trust-services@cn.srs"
-  "AI|
+  "US|
   https://github.com/SagerNet/sing-geosite/raw/rule-set/geosite-openai.srs
   https://github.com/SagerNet/sing-geosite/raw/rule-set/geosite-bing.srs
   https://github.com/KaringX/karing-ruleset/raw/sing/geo/geoip/ai.srs"
-  "telegram|
+  "Others|
   https://github.com/MetaCubeX/meta-rules-dat/raw/sing/geo/geosite/telegram.srs"
   "my_cn_direct|
   /etc/homeproxy/ruleset/MyDirect.json"

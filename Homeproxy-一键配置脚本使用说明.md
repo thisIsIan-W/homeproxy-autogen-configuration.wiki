@@ -107,6 +107,7 @@ UNIFIED_OUTBOUND_NODES=(
 * 希望更少地修改 `Homeproxy 出站节点配置`，可参考 [rules_based_on_nodes.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/rules_based_on_nodes.sh) 或 [rules_based_on_proxy_servers.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/rules_based_on_proxy_servers.sh) 文件
 * 规则集列表的顺序可以随意调整，可以随意添加、修改其内容，`但同一条规则集url只允许出现一次`！
 * 脚本会自动根据你提供的 url 是否包含 `geosite`/`geoip`/`ip` 字符来判断它们是域名规则还是IP规则
+* 支持远程/本地配置、`.srs` 和 `.json` 类型文件
 <br/>
 
 以下三种写法任选其一即可。

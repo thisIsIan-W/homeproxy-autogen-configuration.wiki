@@ -74,7 +74,8 @@ bash generate_homeproxy_rules.sh
 <br/>
 
 ### 参数说明
-`注意：除经过特殊说明的情况外，以下3个列表的内部 ***标签名*** --> **不可重复**，仅支持英文大小写、下划线_、数字。`
+`注意：除经过特殊说明的情况外，以下3个列表的内部 ***标签名*** --> **不可重复**，仅支持英文大小写、下划线_、数字。`<br/>
+每个自定义节点已帮你选中 `Interrupt existing connections`
 <br>
 <br/>
 <br/>
@@ -86,7 +87,6 @@ bash generate_homeproxy_rules.sh
 * 如果你有多个机场、多个节点，并且希望同时给这些机场下相同地区或国家配置统一出站(Node Settings)，则可通过此数组来定义
 * 脚本会自动为你定义的 `所有标签名` 生成类型为 `selector` 的自定义节点至 `节点设置(Node Settings)` 功能中，且它们的优先级高于 `RULESET_URLS` 中的所有标签
 * 如果不想使用此功能，可直接删除整个 `UNIFIED_OUTBOUND_NODES(xxx)` 定义
-* 每个自定义节点中已帮你选中 `Interrupt existing connections`
 
 ```shell
 UNIFIED_OUTBOUND_NODES=(

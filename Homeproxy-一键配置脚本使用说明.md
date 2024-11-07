@@ -109,36 +109,45 @@ UNIFIED_OUTBOUND_NODES=(
 <br/>
 
 * `direct_out(直连)` 和 `reject_out(广告&隐私)` 为保留标签名称不可更改，但如果不想使用它们，可直接删除 `direct_out` 或 `reject_out` 行所有内容；
-* 希望在 Clash UI 界面展示更详细的`规则命中`，可参考 [rules_based_on_rulesets.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/rules_based_on_rulesets.sh) 文件，此时可配合 `UNIFIED_OUTBOUND_NODES` 参数整合出站节点以减少勾选多个节点的重复工作量
-* 希望更少地修改 `Homeproxy 出站节点配置`，可参考 [rules_based_on_nodes.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/rules_based_on_nodes.sh) 或 [rules_based_on_proxy_servers.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/rules_based_on_proxy_servers.sh) 文件
-* 规则集列表的顺序可以随意调整，可以随意添加、修改其内容，`但同一条规则集url只允许出现一次`！
+* [rules_based_on_nodes.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/rules_based_on_nodes.sh) 脚本中包含更详细的解释内容
+* 希望在 Dashboard 展示更详细的`规则命中`：
+  * 参考 [rules_based_on_rulesets.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/rules_based_on_rulesets.sh) 文件，此时可配合 `UNIFIED_OUTBOUND_NODES` 参数整合出站节点以减少勾选多个节点的重复工作量
+* 希望更少地修改 `Homeproxy 界面配置项`：
+  * 参考 [rules_based_on_nodes.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/rules_based_on_nodes.sh) 或 [rules_based_on_proxy_servers.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/rules_based_on_proxy_servers.sh) 文件
+* 本规则集列表的顺序可以随意调整，可以随意添加、修改其内容，`但同一条规则集url只允许出现一次`！
 * 脚本会自动根据你提供的 url 是否包含 `geosite`/`geoip`/`ip` 字符来判断它们是域名规则还是IP规则
-* 支持远程/本地配置、`.srs` 和 `.json` 类型文件
+* 支持远程URL & 本地绝对路径、`.srs` 和 `.json` 类型文件
 <br/>
 
 以下三种写法任选其一即可。
 
-#### 写法一：按照节点分组（推荐，标签数量越少需要在界面手动修改的地方就越少）
+#### 写法一：按照节点分组（标签数量少，界面修改更少）
 
 参考 [rules_based_on_nodes.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/rules_based_on_nodes.sh) 文件。
 ```shell
 # 如以下配置，脚本会在 节点设置(Node Settings) 功能中帮你生成 5条 自定义出站节点(不包含 direct_out 和 reject_out). 后面不再赘述。
 RULESET_URLS(
   "reject_out|/etc/homeproxy/ruleset/adblockdns.srs"
+
   "direct_out|
   https://github.com/MetaCubeX/meta-rules-dat/raw/sing/geo/geoip/cn.srs
   https://github.com/MetaCubeX/meta-rules-dat/raw/sing/geo/geosite/cn.srs"
+
   "HK_IPv4_ruleset01|
   https://github.com/MetaCubeX/meta-rules-dat/raw/sing/geo/geosite/google.srs
   https://github.com/MetaCubeX/meta-rules-dat/raw/sing/geo/geosite/google-cn.srs"
+
   "HK_IPv6_ruleset02|
   https://github.com/KaringX/karing-ruleset/raw/sing/geo/geosite/google-trust-services@cn.srs"
+
   "US|
   https://github.com/SagerNet/sing-geosite/raw/rule-set/geosite-openai.srs
   https://github.com/SagerNet/sing-geosite/raw/rule-set/geosite-bing.srs
   https://github.com/KaringX/karing-ruleset/raw/sing/geo/geoip/ai.srs"
+
   "Others|
   https://github.com/MetaCubeX/meta-rules-dat/raw/sing/geo/geosite/telegram.srs"
+
   "my_cn_direct|
   /etc/homeproxy/ruleset/MyDirect.json"
 )
@@ -146,13 +155,13 @@ RULESET_URLS(
 
 <br/>
 
-#### 写法二：按照规则集合分组（规则命中展示更清晰，但标签数量较多，需要在界面上修改的配置较多）
+#### 写法二：按照规则集合分组（Dashboard 规则命中展示更清晰）
 
 参考 [rules_based_on_rulesets.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/rules_based_on_rulesets.sh) 文件。
 
 <br/>
 
-#### 写法三：按照机场分组
+#### 写法三：按照机场分组 (懒癌患者终极福音)
 
 参考 [rules_based_on_proxy_servers.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/rules_based_on_proxy_servers.sh) 文件。
 

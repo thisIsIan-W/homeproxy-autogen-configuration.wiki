@@ -257,4 +257,7 @@ DNS_SERVERS=(
 <br/>
 <br/>
 
+## 其它
+目前使用的 luci-app-homeproxy 插件作者已经停止更新，待适配原版 ImmortalWRT [homeproxy](https://github.com/immortalwrt/homeproxy) 插件逻辑。
+
 

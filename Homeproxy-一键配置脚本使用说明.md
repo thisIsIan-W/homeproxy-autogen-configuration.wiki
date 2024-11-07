@@ -49,7 +49,9 @@ chmod +x generate_homeproxy_rules.sh
 chmod +x rules.sh
 
 #
+#
 # 执行脚本一键生成配置
+#
 # 如果你选择生成 'Auto_Select' 节点：
 #     脚本会在 'Node Settings' 功能中为你置顶生成一条 '节点类型' 为 'URLTest'、名称为 'Auto_Select' 的节点
 #

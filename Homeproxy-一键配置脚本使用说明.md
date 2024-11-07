@@ -105,6 +105,7 @@ UNIFIED_OUTBOUND_NODES=(
 
 ### RULESET_URLS
 规则集列表。
+**命名规则为：标签名|URL(s)**
 <br/>
 <br/>
 

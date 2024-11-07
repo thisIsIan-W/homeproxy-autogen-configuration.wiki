@@ -59,6 +59,10 @@ bash generate_homeproxy_rules.sh
 ```
 
 3. 浏览器刷新 homeproxy 界面;
+   1. 自行添加你的机场节点或代理服务器;
+   2. 自行修改各个规则的出站节点、出站DNS服务器;
+   3. 自行修改默认出站;
+   4. 其余配置请按照自己的需求酌情修改
 
 4. 保存并应用
    1. 需要注意在 `服务状态` 功能中检查 **Clash dashboard version** 是否已更新

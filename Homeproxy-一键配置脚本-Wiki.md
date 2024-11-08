@@ -14,6 +14,7 @@
 
 ## 注意事项
 * 对 Homeproxy 有基本使用经验 ---> 重要！！！
+* 使用脚本前请先更新本地 sing-box 版本至最新版(稳定/beta/alpha都可)
 * 安装或更新 HP 后，如出现界面异常等问题，手动清除浏览器缓存，或使用新的无痕标签页重新打开 HP 界面
 * 按照规则集分流：
   * 参考 [rules_based_on_rulesets.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/rules_based_on_rulesets.sh) 文件

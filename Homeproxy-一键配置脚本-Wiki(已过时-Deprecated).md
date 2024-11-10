@@ -8,17 +8,14 @@
 <br/>
 
 ## 注意事项
-* 请确保你对 Homeproxy 有基本使用经验 ---> 重要！！！
+* 请确保你对 Homeproxy 有基本使用经验
 * 安装或更新 HP 后，请手动清除浏览器缓存，或使用新的无痕标签页重新打开 HP 界面
-* 脚本只负责简化配置过程，`不负责检测你的配置是否可用！`如遇到执行错误、执行结果与预期不符等问题，请提 issue！
-
 <br/>
 <br/>
 
 ## 脚本功能
 * 一键生成 出站规则、出站规则列表、DNS服务器、DNS规则列表、默认出站配置、自定义节点、克拉斯 API配置 以及 规则详情 等，最大程度解放双手；
 * 支持 `3种` 方式定制配置
-* 支持定时从其它 Github 仓库下载广告/隐私规则集到本地并自动合并它们到一个 `.srs` 文件中，可在你的规则集中引入本地绝对路径以使用它们。详见 [auto_configure_adblock_rules.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/auto_configure_adblock_rules.sh)
 <br/>
 <br/>
 

@@ -1,13 +1,14 @@
 一种更简单的生成 ImmortalWRT(OpenWRT) Homeproxy 配置的方法(aka 懒人脚本)。
 
-请从 [下载链接](https://fantastic-packages.github.io/packages/releases/23.05/packages/) 下载适用于你机器架构的 Homeproxy 安装包安装，其余来源的安装包不保证脚本可用性！
+本脚本仅适配了 [下载链接](https://fantastic-packages.github.io/packages/releases/23.05/packages/) 下 luci-app-homeproxy.ipk 安装包！
 
-如需更新 Homeproxy, 请先彻底卸载本地插件, 然后到上述链接中重新下载最新的安装包重新安装(请自行解决安装中出现的问题)！
+请在安装前先彻底卸载本地插件, 然后到上述链接中重新下载最新的安装包重新安装(推荐使用浏览器无痕标签)！
 
 <br/>
 <br/>
 
 ## 注意事项
+* 本脚本由于上游插件停止更新而不再更新，建议参照 main 分支使用说明及脚本定制你的配置！
 * 安装或更新 HP 后，请手动清除浏览器缓存，或使用新的无痕标签页重新打开 HP 界面
 <br/>
 <br/>

@@ -119,33 +119,6 @@ UNIFIED_OUTBOUND_NODES=(
 #### 写法一：按照节点分组
 
 参考 [rules_based_on_nodes.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/rules_based_on_nodes.sh) 文件。
-```shell
-RULESET_URLS(
-  "reject_out|/etc/homeproxy/ruleset/adblockdns.srs"
-
-  "direct_out|
-  https://github.com/MetaCubeX/meta-rules-dat/raw/sing/geo/geoip/cn.srs
-  https://github.com/MetaCubeX/meta-rules-dat/raw/sing/geo/geosite/cn.srs"
-
-  "HK_IPv4_ruleset01|
-  https://github.com/MetaCubeX/meta-rules-dat/raw/sing/geo/geosite/google.srs
-  https://github.com/MetaCubeX/meta-rules-dat/raw/sing/geo/geosite/google-cn.srs"
-
-  "HK_IPv6_ruleset02|
-  https://github.com/KaringX/karing-ruleset/raw/sing/geo/geosite/google-trust-services@cn.srs"
-
-  "US|
-  https://github.com/SagerNet/sing-geosite/raw/rule-set/geosite-openai.srs
-  https://github.com/SagerNet/sing-geosite/raw/rule-set/geosite-bing.srs
-  https://github.com/KaringX/karing-ruleset/raw/sing/geo/geoip/ai.srs"
-
-  "Others|
-  https://github.com/MetaCubeX/meta-rules-dat/raw/sing/geo/geosite/telegram.srs"
-
-  "my_cn_direct|
-  /etc/homeproxy/ruleset/MyDirect.json"
-)
-```
 
 <br/>
 

@@ -8,7 +8,6 @@
 <br/>
 
 ## 注意事项
-* 请确保你对 Homeproxy 有基本使用经验
 * 安装或更新 HP 后，请手动清除浏览器缓存，或使用新的无痕标签页重新打开 HP 界面
 <br/>
 <br/>
@@ -68,7 +67,7 @@ bash generate_homeproxy_rules.sh
 <br/>
 
 ### 参数说明
-`注意：除经过特殊说明的情况外，以下3个列表的内部 ***标签名*** --> **不可重复**，仅支持英文大小写、下划线_、数字。`<br/>
+`注意：除经过特殊说明的情况外，以下3个列表的内部  标签名 --> 不可重复，仅支持英文大小写、下划线_、数字。`<br/>
 每个自定义节点已帮你选中 `Interrupt existing connections`
 <br>
 <br/>
@@ -116,11 +115,10 @@ UNIFIED_OUTBOUND_NODES=(
 
 以下三种写法任选其一即可。
 
-#### 写法一：按照节点分组（标签数量少，界面修改更少）
+#### 写法一：按照节点分组
 
 参考 [rules_based_on_nodes.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/rules_based_on_nodes.sh) 文件。
 ```shell
-# 如以下配置，脚本会在 节点设置(Node Settings) 功能中帮你生成 5条 自定义出站节点(不包含 direct_out 和 reject_out). 后面不再赘述。
 RULESET_URLS(
   "reject_out|/etc/homeproxy/ruleset/adblockdns.srs"
 
@@ -150,13 +148,13 @@ RULESET_URLS(
 
 <br/>
 
-#### 写法二：按照规则集合分组（Dashboard 规则命中展示更清晰）
+#### 写法二：按照规则集合分组
 
 参考 [rules_based_on_rulesets.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/rules_based_on_rulesets.sh) 文件。
 
 <br/>
 
-#### 写法三：按照机场分组 (懒癌患者终极福音)
+#### 写法三：按照机场分组
 
 参考 [rules_based_on_proxy_servers.sh](https://github.com/thisIsIan-W/homeproxy-autogen-configuration/blob/main/rules_based_on_proxy_servers.sh) 文件。
 
@@ -229,7 +227,7 @@ DNS服务器列表，在这里配置你想要使用的 ***DNS服务商***。
 * 命名规则为：***"标签名|URL(s)"***
 * DNS 服务器可随意增删修改、调整顺序
 * 同一条 URL 可以在同一个标签内 或 多个标签内多次出现
-* URL(s) 支持: UDP, TCP, DoT, DoH, or RCode.
+* URL(s) 支持: UDP, TCP, DoT, DoH, and RCode.
 
 ```shell
 # 可以在下方添加更多
@@ -253,8 +251,5 @@ DNS_SERVERS=(
 
 <br/>
 <br/>
-
-## 其它
-目前使用的 luci-app-homeproxy 插件作者已经停止更新，待适配原版 ImmortalWRT [homeproxy](https://github.com/immortalwrt/homeproxy) 插件逻辑。
 
 
